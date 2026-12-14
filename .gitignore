@@ -1,6 +1,7 @@
 # Feature caches & large model checkpoints
 /cache/
 /data/
+configs/local.yaml
 *.pt
 *.pth
 *.ckpt

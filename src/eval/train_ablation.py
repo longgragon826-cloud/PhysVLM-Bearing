@@ -394,6 +394,7 @@ def main() -> None:
         choices=("all", "ablation", "fewshot", "full_only"),
     )
     parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument("--modes", nargs="+", default=None)
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -432,7 +433,8 @@ def main() -> None:
         persist()
 
     if args.suite in ("all", "ablation"):
-        for mode in ("1d_only", "cwt_vlm_only", "concat"):
+        target_modes = args.modes or ("1d_only", "cwt_vlm_only", "concat")
+        for mode in target_modes:
             if mode in results["ablations"]:
                 continue
             res = run_experiment(

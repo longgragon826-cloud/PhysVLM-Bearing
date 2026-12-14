@@ -1,0 +1,32 @@
+{
+  "ground_truth": "滚动体故障 (Ball Fault)",
+  "snr_condition": "0 dB 强高斯白噪声测试工况",
+  "cwt_image": "results\\demo_cwt_sample.png",
+  "channel_1_discrimination": {
+    "pred_id": 1,
+    "pred_label": "滚动体故障 (Ball Fault)",
+    "calibrated_confidence": 0.9993182420730591,
+    "uncertainty_warning": false,
+    "class_probs": {
+      "正常状态 (Normal)": 0.00019268131291028112,
+      "滚动体故障 (Ball Fault)": 0.9993182420730591,
+      "内圈故障 (Inner Race Fault)": 0.00027206592494621873,
+      "外圈故障 (Outer Race Fault)": 0.00021702348021790385
+    },
+    "gate_1d_weight": 0.59375,
+    "gate_vlm_cwt_weight": 0.40625,
+    "physics": {
+      "rms": 3.2364978790283203,
+      "kurtosis": 0.039157867431640625,
+      "crest_factor": 3.193758010864258,
+      "peak_freq_hz": 2859.375,
+      "hf_resonance_energy_ratio": 0.7796136736869812,
+      "spectral_flatness": 0.4056939482688904,
+      "env_kurtosis": 0.11939859390258789,
+      "env_spectral_entropy": 0.8230199813842773,
+      "sideband_impact_index": 14.50204086303711,
+      "env_peak_freq_hz": 23.4375
+    }
+  },
+  "channel_2_vlm_report": "**轴承智能诊断与运维建议报告**\n\n**1. 故障结论与可信度**  \n判定为滚动体故障，置信度99.93%，高可信度。\n\n**2. 物理机理与模态归因**  \n高频共振带能量占比高（77.96%），主调制频率23.4Hz，表明存在滚动体疲劳裂纹，导致高频振动。\n\n**3. 分级运维建议**  \n立即停机检查，更换轴承，降低运行负荷，延长寿命。"
+}

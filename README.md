@@ -55,6 +55,21 @@
 |---|---|
 | ![Gate Adaptation](assets/fig2_gate_adaptation.png) | ![t-SNE Feature Space](assets/fig4_tsne_space.png) |
 
+### 4. 双通道中文智能诊断 Demo 实测（0 dB 强噪声工况）
+
+运行 `python -m src.diagnose_demo --snr 0dB --index 3`（结果落盘于 [results/demo_diagnosis_sample.json](results/demo_diagnosis_sample.json)）：
+
+- **真实类别**：滚动体故障 (Ball Fault)
+- **判别通道输出**：滚动体故障 (Ball Fault)（校准置信度 **`99.93%`**，低置信度预警 `False`）
+- **门控权重分配**：1D 波形分支 `59.38%` | VLM-CWT 视觉分支 `40.62%`
+- **Hilbert 物理指标**：高频共振带能量占比 `77.96%`，边带冲击指数 `14.50`，主调制频率 `23.44 Hz`，频谱平坦度 `0.41`
+- **解释生成通道（Qwen3-VL-2B 原生多模态报告）**：
+  > **1. 故障结论与可信度**：判定为滚动体故障，置信度 99.93%，高可信度。
+  > **2. 物理机理与模态归因**：高频共振带能量占比高（77.96%），主调制频率 23.4 Hz，表明存在滚动体疲劳裂纹，导致高频振动。
+  > **3. 分级运维建议**：立即停机检查，更换轴承，降低运行负荷，延长寿命。
+
+![0 dB Noisy Ball Fault CWT Sample](results/demo_cwt_sample.png)
+
 ---
 
 ## 目录结构

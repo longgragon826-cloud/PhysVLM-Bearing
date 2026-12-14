@@ -135,13 +135,32 @@ def run_channel_2_vlm_report(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="PhysVLM-Bearing Dual-Channel Diagnosis Demo")
-    parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("configs/local.yaml"))
     parser.add_argument("--ckpt", type=Path, default=Path("results/physvlm_gated_align/best_model.pt"))
+    parser.add_argument("--snr", type=str, default=None, choices=("clean", "5dB", "0dB", "-5dB"))
+    parser.add_argument("--index", type=int, default=None)
     parser.add_argument("--sample_cache", type=Path, default=Path("cache/test_snr_0db.pt"))
     parser.add_argument("--sample_pos", type=int, default=3, help="Index within saved demo_indices (0..11)")
-    parser.add_argument("--snr_desc", type=str, default="0 dB 强高斯白噪声测试工况")
+    parser.add_argument("--snr_desc", type=str, default=None)
     parser.add_argument("--save_json", type=Path, default=Path("results/demo_diagnosis_sample.json"))
     args = parser.parse_args()
+
+    if args.snr is not None:
+        snr_map = {
+            "clean": (Path("cache/test_clean.pt"), "Clean 无噪声测试工况"),
+            "5dB": (Path("cache/test_snr_5db.pt"), "5 dB 高斯白噪声测试工况"),
+            "0dB": (Path("cache/test_snr_0db.pt"), "0 dB 强高斯白噪声测试工况"),
+            "-5dB": (Path("cache/test_snr_neg5db.pt"), "-5 dB 极端强噪声测试工况"),
+        }
+        args.sample_cache, auto_desc = snr_map[args.snr]
+        if args.snr_desc is None:
+            args.snr_desc = auto_desc
+    if args.snr_desc is None:
+        args.snr_desc = "0 dB 强高斯白噪声测试工况"
+    if args.index is not None:
+        args.sample_pos = args.index
+    if not args.config.exists():
+        args.config = Path("configs/default.yaml")
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

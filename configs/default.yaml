@@ -1,0 +1,64 @@
+# PhysVLM-Bearing Configuration
+project:
+  name: PhysVLM-Bearing
+  seed: 2025
+  num_classes: 4
+  class_names:
+    - Normal (正常)
+    - Ball Fault (滚动体故障)
+    - Inner Race Fault (内圈故障)
+    - Outer Race Fault (外圈故障)
+
+data:
+  csv_root: ./data/CWRU_v14/csv
+  # Sorted naturally: B.csv -> 0 (Ball), enormal.csv -> 1? Wait: let's define explicit class mapping!
+  class_file_map:
+    enormal.csv: 0   # Normal
+    B.csv: 1         # Ball Fault
+    I.csv: 2         # Inner Race Fault
+    O.csv: 3         # Outer Race Fault
+  sampling_rate: 12000
+  window_size: 1024
+  overlap: 512
+  num_blocks_per_class: 20
+  guard_band: 1024
+  train_blocks: 14
+  val_blocks: 3
+  test_blocks: 3
+  snr_eval_levels:
+    - null   # Clean
+    - 5.0
+    - 0.0
+    - -5.0
+
+cwt:
+  min_frequency: 1.0
+  max_frequency: 512.0
+  wavelet: cmor1.0-0.5
+  num_scales: 128
+  image_size: 128
+
+model:
+  vlm_model_root: <LOCAL_MODELS_DIR>/Qwen3-VL-2B-Instruct
+  llm_layers: 4
+  llm_dim: 2048
+  num_temporal_tokens: 8
+  branch_dim: 512
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lambda_align: 0.2
+  temperature: 0.07
+  dropout: 0.1
+
+training:
+  epochs: 8
+  batch_size: 16
+  grad_accum_steps: 1
+  lr_task: 3.0e-4
+  lr_lora: 1.0e-4
+  weight_decay: 1.0e-3
+  label_smoothing: 0.02
+  grad_clip: 1.0
+  train_noise_prob: 0.35
+  train_noise_snr_range: [5.0, 20.0]

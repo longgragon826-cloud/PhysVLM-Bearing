@@ -1,0 +1,22 @@
+# Feature caches & large model checkpoints
+/cache/
+/data/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+envs/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
